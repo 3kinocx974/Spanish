@@ -16,29 +16,38 @@ function Shell() {
       <div className="screen">
         <header className="topbar">
           <button className="back" onClick={() => setView("home")}>←</button>
-          <span>{activeUnit.unit.title}</span>
-          <span className="xp">{store.state.xp} XP · Niv. {store.level()}</span>
+          <span className="brand">{activeUnit.unit.icon} <em>{activeUnit.unit.title}</em></span>
+          <span className="stat xp">⭐ {store.state.xp}</span>
         </header>
-        <main className="content">
+        <main className="content pop">
           <UnitCard unit={activeUnit.unit} course={course} />
         </main>
       </div>
     );
   }
 
+  const totalDone = courses.flatMap((c) => c.units).filter((u) => store.state.completedUnits[u.id]).length;
+  const totalUnits = courses.flatMap((c) => c.units).length;
+
   return (
     <div className="screen">
       <header className="topbar">
-        <span className="brand">🇪🇸 Español Rápido</span>
+        <span className="brand">🇪🇸 <em>Español Rápido</em></span>
         <div className="stats">
-          <span className="streak">🔥 {store.state.streak}</span>
-          <span className="xp">{store.state.xp} XP · Niv. {store.level()}</span>
+          <span className="stat streak">🔥 {store.state.streak}</span>
+          <span className="stat xp">Niv. {store.level()}</span>
         </div>
       </header>
 
       <main className="content">
-        <h1>Apprends l'espagnol en 5 min/jour</h1>
-        <p className="sub">Clique sur un niveau pour commencer.</p>
+        <div className="hero-banner">
+          🌎 Apprends à te débrouiller en voyage
+          <small>{totalDone}/{totalUnits} situations maîtrisées · +10 XP par unité</small>
+        </div>
+
+        <h1>Mises en situation</h1>
+        <p className="sub">Des phrases concrètes pour te débrouiller, du plus essentiel au plus difficile.</p>
+
         {courses.map((c) => {
           const done = c.units.filter((u) => store.state.completedUnits[u.id]).length;
           return (
@@ -46,11 +55,11 @@ function Shell() {
               key={c.id}
               className={`course ${openCourse === c.id ? "open" : ""}`}
               onClick={() => setOpenCourse(openCourse === c.id ? null : c.id)}
-              style={{ borderLeftColor: c.color }}
+              style={{ "--c": c.color }}
             >
               <div className="course-head">
                 <strong>{c.title}</strong>
-                <span>{done}/{c.units.length}</span>
+                <span className="pill">{done}/{c.units.length}</span>
               </div>
               {openCourse === c.id &&
                 c.units.map((u) => (
@@ -63,8 +72,10 @@ function Shell() {
                       setView("unit");
                     }}
                   >
-                    <span>{u.icon} {u.title}</span>
-                    {store.state.completedUnits[u.id] ? "✅" : ""}
+                    <span className="u-title">
+                      {u.icon} {u.title}
+                    </span>
+                    {store.state.completedUnits[u.id] && <span className="u-check">✓</span>}
                   </div>
                 ))}
             </div>

@@ -113,10 +113,10 @@ export default function UnitCard({ unit, course }) {
           {unit.phrases.map((p, i) => (
             <div key={i} className="phrase-row">
               <div>
-                <strong>{p.es}</strong>
-                <p>{p.fr}</p>
+                <div className="es">{p.es}</div>
+                <div className="fr">{p.fr}</div>
               </div>
-              <button className="speak" onClick={() => speak(p.es, voiceIdx)}>
+              <button className="speak" onClick={() => speak(p.es, voiceIdx)} title="Écouter">
                 🔊
               </button>
             </div>
@@ -126,15 +126,19 @@ export default function UnitCard({ unit, course }) {
 
       {tab === "quiz" && <Quiz unit={unit} onDone={() => { store.completeUnit(unit.id); store.addXp(20); }} />}
 
-      <button
-        className="complete-btn"
-        onClick={() => {
-          store.completeUnit(unit.id);
-          store.addXp(10);
-        }}
-      >
-        Marquer comme terminé · +10 XP
-      </button>
+      {store.state.completedUnits[unit.id] ? (
+        <div className="done-badge">✓ Situation terminée · +10 XP</div>
+      ) : (
+        <button
+          className="complete-btn"
+          onClick={() => {
+            store.completeUnit(unit.id);
+            store.addXp(10);
+          }}
+        >
+          Marquer comme terminé · +10 XP
+        </button>
+      )}
 
       {voices.length > 1 && (
         <div className="voice-select">

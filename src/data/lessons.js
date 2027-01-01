@@ -5,7 +5,7 @@ export const courses = [
   {
     id: "A1",
     title: "A1 · Indispensables",
-    color: "#4ade80",
+    color: "#34d399",
     units: [
       {
         id: "A1-u1",
@@ -59,6 +59,29 @@ export const courses = [
         quiz: [
           { q: "« ¿Cuánto cuesta? » = ?", options: ["Où est-ce ?", "Combien ça coûte ?", "Où habitez-vous ?"], a: 1 },
           { q: "« Es muy caro » signifie :", options: ["C'est très bon", "C'est trop cher", "C'est petit"], a: 1 },
+        ],
+      },
+      {
+        id: "A1-u3",
+        title: "À l'aéroport & en vol",
+        icon: "✈",
+        words: [
+          { es: "el vuelo", fr: "le vol / l'avion" },
+          { es: "la maleta / el equipaje", fr: "la valise / le bagage" },
+          { es: "la puerta de embarque", fr: "la porte d'embarquement" },
+          { es: "el pasajero", fr: "le passager" },
+          { es: "la fila", fr: "la file" },
+        ],
+        phrases: [
+          { es: "¿A qué hora sale el vuelo?", fr: "À quelle heure décolle le vol ?" },
+          { es: "¿En qué puerta es el embarque?", fr: "À quelle porte est l'embarquement ?" },
+          { es: "¿Dónde están las escaleras mecánicas?", fr: "Où sont les escalators ?" },
+          { es: "Mi maleta no aparece.", fr: "Ma valise n'apparaît pas." },
+          { es: "¿Puedo sentarme aquí?", fr: "Puis-je m'asseoir ici ?" },
+        ],
+        quiz: [
+          { q: "« Mi maleta no aparece » = ?", options: ["Ma valise est en retard", "Ma valise n'apparaît pas", "J'ai ma valise"], a: 1 },
+          { q: "« ¿En qué puerta es el embarque? » = ?", options: ["À quelle porte est l'embarquement ?", "Où est le vol ?", "Quel est le prix ?"], a: 0 },
         ],
       },
     ],
@@ -115,6 +138,52 @@ export const courses = [
           { q: "« ¿Cuánto cuesta hasta el centro? » = ?", options: ["Combien coûte le billet ?", "Combien ça coûte jusqu'au centre ?", "Où est le centre ?"], a: 1 },
         ],
       },
+      {
+        id: "A2-u3",
+        title: "Au marché & boutique",
+        icon: "🛒",
+        words: [
+          { es: "el precio", fr: "le prix" },
+          { es: "la rebaja / el descuento", fr: "la solde / la réduction" },
+          { es: "préstamo", fr: "le prêt" },
+          { es: "la talle / la talla", fr: "la taille" },
+          { es: "la prueba", fr: "la essayer" },
+        ],
+        phrases: [
+          { es: "¿Cuánto cuesta esto?", fr: "Combien ça coûte ?" },
+          { es: "¿Me lo puede probar?", fr: "Pouvez-je l'essayer ?" },
+          { es: "¿Tiene esto en otra talle?", fr: "Avez-vous ceci en une autre taille ?" },
+          { es: "¿Hace descuento?", fr: "Faites-vous une réduction ?" },
+          { es: "¿Aceptan devoluciones?", fr: "Acceptez-vous les retours ?" },
+        ],
+        quiz: [
+          { q: "« ¿Hace descuento? » = ?", options: ["Faites-vous une réduction ?", "C'est cher", "Je l'achète"], a: 0 },
+          { q: "« ¿Tiene esto en otra talle? » = ?", options: ["Avez-vous ceci en une autre taille ?", "Est-ce trop petit ?", "Je voudrais l'acheter"], a: 0 },
+        ],
+      },
+      {
+        id: "A2-u4",
+        title: "Train & bus interurbain",
+        icon: "🚆",
+        words: [
+          { es: "el tren", fr: "le train" },
+          { es: "la estación", fr: "la gare" },
+          { es: "el andén", fr: "le quai" },
+          { es: "la plataforma", fr: "la plateforme" },
+          { es: "el billete de tren", fr: "le billet de train" },
+        ],
+        phrases: [
+          { es: "¿A qué hora llega el tren?", fr: "À quelle heure arrive le train ?" },
+          { es: "¿En qué andén está el tren a Madrid?", fr: "Sur quel quai est le train pour Madrid ?" },
+          { es: "¿Hay WiFi en el tren?", fr: "Y a-t-il du WiFi dans le train ?" },
+          { es: "¿Dónde compro el billete?", fr: "Où achète-t-on le billet ?" },
+          { es: "Me he quedado sin billete, ¿puede ayudarme?", fr: "J'ai oublié mon billet, pouvez-vous m'aider ?" },
+        ],
+        quiz: [
+          { q: "« ¿En qué andén está el tren a Madrid? » = ?", options: ["Sur quel quai est le train pour Madrid ?", "Quand part le train ?", "Où est la gare ?"], a: 0 },
+          { q: "« ¿Hay WiFi en el tren? » = ?", options: ["Y a-t-il du WiFi dans le train ?", "Le train est-il à l'heure ?", "Est-ce que ça coûte ?"], a: 0 },
+        ],
+      },
     ],
   },
   {
@@ -166,6 +235,52 @@ export const courses = [
         quiz: [
           { q: "« Soy alérgico a... » = ?", options: ["J'adore...", "Je suis allergique à...", "Je bois..."], a: 1 },
           { q: "« ¿Puede recomendarme algo? » = ?", options: ["Où est la sortie ?", "Pouvez-vous me recommander quelque chose ?", "L'addition s'il vous plaît"], a: 1 },
+        ],
+      },
+      {
+        id: "B1-u3",
+        title: "Achats & shopping",
+        icon: "🛍",
+        words: [
+          { es: "la tienda", fr: "la boutique" },
+          { es: "el escaparate", fr: "la vitrine" },
+          { es: "la devolución", fr: "le remboursement" },
+          { es: "el ticket", fr: "le ticket de caisse" },
+          { es: "la garantía", fr: "la garantie" },
+        ],
+        phrases: [
+          { es: "¿Dónde puedo devolver esto?", fr: "Où puis-je retourner ceci ?" },
+          { es: "No me gusta, quiero cambiarlo.", fr: "Ça ne me plaît pas, je veux l'échanger." },
+          { es: "¿Me da el ticket, por favor?", fr: "Donnez-moi le ticket, s'il vous plaît." },
+          { es: "¿Tiene garantía?", fr: "Est-ce garanti ?" },
+          { es: "¿Puedo pagar con tarjeta?", fr: "Puis-je payer par carte ?" },
+        ],
+        quiz: [
+          { q: "« No me gusta, quiero cambiarlo » = ?", options: ["Ça ne me plaît pas, je veux l'échanger", "J'adore, je veux l'acheter", "C'est trop cher"], a: 0 },
+          { q: "« ¿Me da el ticket, por favor? » = ?", options: ["Donnez-moi le ticket, s'il vous plaît", "L'addition s'il vous plaît", "Où est le reçu ?"], a: 0 },
+        ],
+      },
+      {
+        id: "B1-u4",
+        title: "Banque & téléphone",
+        icon: "🏦",
+        words: [
+          { es: "el cajero automático", fr: "le distributeur (DAB)" },
+          { es: "la cuenta", fr: "le compte" },
+          { es: "la tarjeta", fr: "la carte" },
+          { es: "el pin", fr: "le code PIN" },
+          { es: "la red / el internet", fr: "le réseau / internet" },
+        ],
+        phrases: [
+          { es: "¿Dónde está el cajero automático más cercano?", fr: "Où est le distributeur le plus proche ?" },
+          { es: "Mi tarjeta no funciona.", fr: "Ma carte ne fonctionne pas." },
+          { es: "¿Puedo cambiar dinero aquí?", fr: "Puis-je changer de l'argent ici ?" },
+          { es: "¿Cuánto cuesta una tarjeta SIM?", fr: "Combien coûte une carte SIM ?" },
+          { es: "¿Tiene cobertura en el campo?", fr: "Y a-t-il de la couverture dans les zones rurales ?" },
+        ],
+        quiz: [
+          { q: "« Mi tarjeta no funciona » = ?", options: ["Ma carte ne fonctionne pas", "J'ai ma carte", "C'est une fausse carte"], a: 0 },
+          { q: "« ¿Puedo cambiar dinero aquí? » = ?", options: ["Puis-je changer de l'argent ici ?", "Combien ça coûte ?", "Où est la banque ?"], a: 0 },
         ],
       },
     ],
