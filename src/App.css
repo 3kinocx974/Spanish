@@ -104,3 +104,20 @@
   border: none; border-radius: 10px;
   font-weight: 700; cursor: pointer; font-size: 14px;
 }
+
+.voice-select {
+  display: flex; align-items: center; gap: 8px;
+  margin-top: 12px; font-size: 13px;
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 10px; padding: 10px 12px;
+}
+.voice-select label { color: var(--muted); font-weight: 600; }
+.voice-select select {
+  flex: 1;
+  background: var(--panel); color: var(--text);
+  border: 1px solid var(--border); border-radius: 6px;
+  padding: 6px; font-size: 13px;
+}
+.voice-select button {
+  border: none; background: none; font-size: 16px; cursor: pointer;
+}

@@ -1,23 +1,62 @@
 import { useState } from "react";
 import { useStore } from "../context/Store.jsx";
 
-// Prononciation via SpeechSynthesis API (natif, pas de serveur requis)
-function speak(text) {
+// Prononciation via SpeechSynthesis API (natif, pas de serveur requis).
+// On trie les voix espagnoles pour choisir la moins robotique possible.
+let cachedVoices = null;
+function getEsVoices() {
+  if (cachedVoices) return cachedVoices;
+  try {
+    cachedVoices = speechSynthesis.getVoices().filter((v) => /^es/i.test(v.lang));
+    // Privilégier les voix Google / Microsoft (plus naturelles) et es-ES
+    cachedVoices.sort((a, b) => {
+      const score = (v) =>
+        (v.lang === "es-ES" ? 3 : v.lang.startsWith("es") ? 1 : 0) +
+        (v.name.includes("Google") ? 2 : 0) +
+        (v.name.includes("Microsoft") ? 1 : 0) +
+        (v.localService ? 0 : 1);
+      return score(b) - score(a);
+    });
+  } catch (e) {
+    cachedVoices = [];
+  }
+  return cachedVoices;
+}
+
+// Précharger les voix (callback async sur certaines plateformes)
+if ("speechSynthesis" in window) {
+  speechSynthesis.onvoiceschanged = () => {
+    cachedVoices = null;
+    getEsVoices();
+  };
+  getEsVoices();
+}
+
+export let speak = (text, voiceIdx) => {
   try {
     const u = new SpeechSynthesisUtterance(text);
     u.lang = "es-ES";
-    u.rate = 0.85;
+    u.rate = 0.9;
+    u.pitch = 1.0;
+    const voices = getEsVoices();
+    if (voiceIdx !== undefined && voiceIdx >= 0 && voices[voiceIdx]) {
+      u.voice = voices[voiceIdx];
+    } else if (voices[0]) {
+      u.voice = voices[0];
+    }
     speechSynthesis.cancel();
     speechSynthesis.speak(u);
   } catch (e) {}
-}
+};
 
 export default function UnitCard({ unit, course }) {
   const [tab, setTab] = useState("words");
   const [flipped, setFlipped] = useState({});
+  const [voiceIdx, setVoiceIdx] = useState(0);
   const store = useStore();
 
   const wordKey = (w) => `${unit.id}::${w.es}::${w.fr}`;
+  const voices = getEsVoices();
 
   return (
     <div className="unit-card">
@@ -55,7 +94,7 @@ export default function UnitCard({ unit, course }) {
               >
                 <div className="face front">
                   <strong>{w.es}</strong>
-                  <button className="speak" onClick={(e) => { e.stopPropagation(); speak(w.es); }}>
+                  <button className="speak" onClick={(e) => { e.stopPropagation(); speak(w.es, voiceIdx); }}>
                     🔊
                   </button>
                   {isDue && <span className="due-badge">À réviser</span>}
@@ -77,7 +116,7 @@ export default function UnitCard({ unit, course }) {
                 <strong>{p.es}</strong>
                 <p>{p.fr}</p>
               </div>
-              <button className="speak" onClick={() => speak(p.es)}>
+              <button className="speak" onClick={() => speak(p.es, voiceIdx)}>
                 🔊
               </button>
             </div>
@@ -96,6 +135,18 @@ export default function UnitCard({ unit, course }) {
       >
         Marquer comme terminé · +10 XP
       </button>
+
+      {voices.length > 1 && (
+        <div className="voice-select">
+          <label>Voix : </label>
+          <select value={voiceIdx} onChange={(e) => { const v = Number(e.target.value); setVoiceIdx(v); speak("hola, buenas tardes", v); }}>
+            {voices.map((v, i) => (
+              <option key={i} value={i}>{v.name} ({v.lang})</option>
+            ))}
+          </select>
+          <button onClick={() => speak("hola, buenas tardes", voiceIdx)} title="Écouter un exemple">🔊</button>
+        </div>
+      )}
     </div>
   );
 }
